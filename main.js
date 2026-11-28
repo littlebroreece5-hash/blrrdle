@@ -1,4 +1,4 @@
-Mad Max: Fury Roadconst today = new Date();
+const today = new Date();
 const launchDate = new Date(2026, 9, 4);
 const puzzleNumber = Math.max(1, Math.floor((today - launchDate) / 86400000) + 1);
 const dailyPuzzleEndpoint = 'https://qgomsmdzbxlujbtgebdw.supabase.co/functions/v1/daily-puzzle';
@@ -125,6 +125,13 @@ const puzzleAnswerIndex = [
   ['Spirited Away', '2001'], ['Whiplash', '2014'], ['The Dark Knight', '2008'],
   ['Inception', '2010'], ['The Social Network', '2010'], ['Her', '2013'],
   ['Mad Max: Fury Road', '2015'],
+  ['Mulholland Drive', '2001'], ['No Country for Old Men', '2007'], ['Arrival', '2016'],
+  ['Lost in Translation', '2003'], ['The Silence of the Lambs', '1991'], ['Silence of the Lambs', '1991'],
+  ['The Lighthouse', '2019'], ['Ex Machina', '2014'], ['The Royal Tenenbaums', '2001'],
+  ['Royal Tenenbaums', '2001'], ['In the Mood for Love', '2000'], ['The Truman Show', '1998'],
+  ['Truman Show', '1998'], ['The French Dispatch', '2021'], ['French Dispatch', '2021'],
+  ['Fargo', '1996'], ['Do the Right Thing', '1989'], ['The Handmaiden', '2016'],
+  ['The Florida Project', '2017'], ['Florida Project', '2017'],
 ];
 
 // A deeper English-language search pool keeps suggestions useful without
