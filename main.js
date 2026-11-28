@@ -1,4 +1,4 @@
-const today = new Date();
+Mad Max: Fury Roadconst today = new Date();
 const launchDate = new Date(2026, 9, 4);
 const puzzleNumber = Math.max(1, Math.floor((today - launchDate) / 86400000) + 1);
 const dailyPuzzleEndpoint = 'https://qgomsmdzbxlujbtgebdw.supabase.co/functions/v1/daily-puzzle';
