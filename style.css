@@ -101,3 +101,66 @@ dialog { width:min(440px,calc(100% - 32px)); border:1px solid var(--ink); paddin
 @media (prefers-reduced-motion:reduce) {
   .frame-wrap::before { animation:none; }
 }
+
+/* Seasonal overlay: a quiet snowfall stays behind every interactive surface. */
+body {
+  position:relative;
+  overflow-x:hidden;
+}
+body::before {
+  content:"";
+  position:fixed;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  opacity:.64;
+  background:
+    radial-gradient(circle, #fff 0 1.4px, transparent 2.1px) 12px 8px/137px 167px,
+    radial-gradient(circle, #ddecff 0 1.8px, transparent 2.7px) 58px 42px/211px 241px,
+    radial-gradient(circle, #fff 0 2.2px, transparent 3.2px) 96px 18px/293px 307px;
+  filter:blur(.35px);
+  animation:soft-snowfall 15s linear infinite;
+}
+.shell {
+  position:relative;
+  z-index:1;
+}
+@keyframes soft-snowfall {
+  from { background-position:12px 8px,58px 42px,96px 18px; }
+  to { background-position:-22px 175px,83px 283px,48px 325px; }
+}
+.wordmark {
+  position:relative;
+  isolation:isolate;
+}
+.wordmark::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-14px;
+  left:2px;
+  width:28px;
+  height:22px;
+  background:linear-gradient(170deg,#f45b5f 0 61%,#fff6e9 62% 78%,transparent 79%);
+  clip-path:polygon(51% 0,100% 68%,18% 70%);
+  filter:drop-shadow(0 1px 1px #0008);
+  transform:rotate(-16deg);
+  transform-origin:bottom left;
+  pointer-events:none;
+}
+.wordmark::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:-14px;
+  left:23px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#fff8ef;
+  box-shadow:0 1px 2px #0007;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  body::before { animation:none; }
+}
