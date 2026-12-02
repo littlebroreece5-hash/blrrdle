@@ -1,0 +1,3 @@
+.wordmark::before {
+  background: url("santa-hat.svg") center / contain no-repeat !important;
+}
