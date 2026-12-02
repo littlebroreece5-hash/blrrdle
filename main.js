@@ -212,6 +212,34 @@ movieIndex.push(
   ['The Philadelphia Story', '1940'], ['The Player', '1992'], ['The Remains of the Day', '1993']
 );
 
+// A fresh group of popular classics, family films, and seasonal favourites.
+movieIndex.push(
+  ['A Christmas Story', '1983'], ['A League of Their Own', '1992'], ['A Nightmare Before Christmas', '1993'],
+  ['Avatar', '2009'], ['Bambi', '1942'], ['Big Hero 6', '2014'], ['Billy Elliot', '2000'],
+  ['The Birdcage', '1996'], ['The Blind Side', '2009'], ['The Bodyguard', '1992'], ['The Bone Collector', '1999'],
+  ['Braveheart', '1995'], ['The Chronicles of Narnia: The Lion, the Witch and the Wardrobe', '2005'],
+  ['Cinderella', '1950'], ['Coco', '2017'], ['The Count of Monte Cristo', '2002'], ['The Dark Crystal', '1982'],
+  ['The Fault in Our Stars', '2014'], ['The Fifth Element', '1997'], ['The Flintstones', '1994'], ['The Fox and the Hound', '1981'],
+  ['Free Guy', '2021'], ['The Game Plan', '2007'], ['The General', '1926'], ['The Girl on the Train', '2016'],
+  ['Godzilla', '1954'], ['The Good, the Bad and the Ugly', '1966'], ['The Greatest Show on Earth', '1952'],
+  ['Harry Potter and the Sorcerer’s Stone', '2001'], ['Harry Potter and the Chamber of Secrets', '2002'],
+  ['The Hunchback of Notre Dame', '1996'], ['The Impossible', '2012'], ['The Incredibles 2', '2018'],
+  ['The Invisible Man', '2020'], ['The Iron Lady', '2011'], ['It’s a Wonderful Life', '1946'],
+  ['James and the Giant Peach', '1996'], ['Jumanji', '1995'], ['The Little Prince', '2015'], ['The Little Rascals', '1994'],
+  ['The Lord of the Rings: The Fellowship of the Ring', '2001'], ['The Lord of the Rings: The Two Towers', '2002'],
+  ['The Lord of the Rings: The Return of the King', '2003'], ['The Lost City', '2022'], ['The Love Bug', '1968'],
+  ['Mamma Mia!', '2008'], ['The Maze Runner', '2014'], ['The Meg', '2018'], ['Moana', '2016'],
+  ['The Mummy', '1999'], ['The NeverEnding Story', '1984'], ['The Notebook', '2004'], ['Now You See Me', '2013'],
+  ['The Nutcracker and the Four Realms', '2018'], ['The Parent Trap', '1961'], ['Peter Pan', '1953'],
+  ['The Polar Express', '2004'], ['The Princess Diaries', '2001'], ['The Princess and the Frog', '2009'],
+  ['The Pursuit of Happyness', '2006'], ['The Rocky Horror Picture Show', '1975'], ['The Santa Clause 2', '2002'],
+  ['The Secret Garden', '1993'], ['The Sound of Music', '1965'], ['The SpongeBob SquarePants Movie', '2004'],
+  ['The Tale of Princess Kaguya', '2013'], ['The Theory of Everything', '2014'], ['The Three Musketeers', '1993'],
+  ['The Time Traveler’s Wife', '2009'], ['The Treasure Planet', '2002'], ['The Wedding Singer', '1998'],
+  ['The Woman King', '2022'], ['The Year Without a Santa Claus', '1974'], ['To All the Boys I’ve Loved Before', '2018'],
+  ['Trolls', '2016'], ['Willy Wonka & the Chocolate Factory', '1971'], ['Wonka', '2023'], ['Zootopia', '2016']
+);
+
 const indexedMovieTitles = new Map();
 [...movieIndex, ...puzzleAnswerIndex].forEach(([title, year]) => {
   const key = normalize(title);
