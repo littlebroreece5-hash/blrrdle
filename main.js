@@ -132,6 +132,13 @@ const puzzleAnswerIndex = [
   ['Truman Show', '1998'], ['The French Dispatch', '2021'], ['French Dispatch', '2021'],
   ['Fargo', '1996'], ['Do the Right Thing', '1989'], ['The Handmaiden', '2016'],
   ['The Florida Project', '2017'], ['Florida Project', '2017'],
+  ['La La Land', '2016'], ['Eternal Sunshine of the Spotless Mind', '2004'], ['The Thing', '1982'],
+  ['Drive', '2011'], ['The Big Lebowski', '1998'], ['Pulp Fiction', '1994'],
+  ['Portrait of a Lady on Fire', '2019'], ['The Lobster', '2015'], ['Interstellar', '2014'],
+  ['The Banshees of Inisherin', '2022'], ['The Green Knight', '2021'], ['Past Lives', '2023'],
+  ['Uncut Gems', '2019'], ['The Worst Person in the World', '2021'], ['Moonrise Kingdom', '2012'],
+  ['The Zone of Interest', '2023'], ['Everything Everywhere All at Once', '2022'], ['The Favourite', '2018'],
+  ['The Witch', '2015'], ['The Northman', '2022'], ['The Babadook', '2014'],
 ];
 
 // A deeper English-language search pool keeps suggestions useful without
