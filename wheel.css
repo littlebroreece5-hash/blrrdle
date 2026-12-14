@@ -29,3 +29,31 @@
 
 .movie-details .watch-link{display:inline-block;margin-top:.58rem;color:#dfe8ff;font:500 .59rem "DM Mono",monospace;text-decoration:none;border-bottom:1px solid #7892c1}
 .movie-details .watch-link:hover{color:#fff4cc;border-color:#fff4cc}
+
+/* A quiet shared daily total at the bottom of Wheel Night. */
+.daily-spin-counter {
+  width:min(100%,420px);
+  margin:1.5rem auto .5rem;
+  padding:1.6rem 1rem 0;
+  border-top:1px solid #52607766;
+  text-align:center;
+}
+.daily-spin-counter p {
+  margin:0 0 .55rem;
+  color:#c6cbd9;
+  font:500 .6rem/1.4 "DM Mono",monospace;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.daily-spin-counter strong {
+  display:block;
+  color:var(--wheel-gold);
+  font:500 2.7rem/1.1 "Fraunces",serif;
+  font-variant-numeric:tabular-nums;
+}
+.daily-spin-counter small {
+  display:block;
+  margin-top:.65rem;
+  color:#9ba7bc;
+  font:400 .55rem/1.7 "DM Mono",monospace;
+}

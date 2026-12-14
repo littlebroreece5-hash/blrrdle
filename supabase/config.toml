@@ -1,0 +1,7 @@
+project_id = "blrrdle"
+
+# Deploy only the new counter; existing Edge Functions keep their current settings.
+[functions.wheel-spins]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/wheel-spins/index.ts"
