@@ -13,7 +13,39 @@ function getAudioContext(){if(!audioContext) audioContext=new(window.AudioContex
 function blip(frequency,duration,gain=.045){try{const ctx=getAudioContext(),now=ctx.currentTime,oscillator=ctx.createOscillator(),volume=ctx.createGain();oscillator.type='triangle';oscillator.frequency.setValueAtTime(frequency,now);volume.gain.setValueAtTime(.0001,now);volume.gain.exponentialRampToValueAtTime(gain,now+.008);volume.gain.exponentialRampToValueAtTime(.0001,now+duration);oscillator.connect(volume).connect(ctx.destination);oscillator.start(now);oscillator.stop(now+duration+.01);}catch{}}
 function fanfare(){[523,659,784,1047].forEach((f,index)=>setTimeout(()=>blip(f,.22,.075),index*90));}
 function buildReel(target){const filler=shuffle(movies.filter((movie)=>movie.title!==target.title)).slice(0,29);const items=[...filler.slice(0,23),target,...filler.slice(23),...shuffle(movies).slice(0,8)];reel.replaceChildren(...items.map((movie)=>{const item=document.createElement('div');item.className='reel-item';item.textContent=movie.title;return item;}));return 23;}
-function tickSequence(duration){const started=performance.now();const run=(now)=>{const progress=Math.min(1,(now-started)/duration);if(Math.random()>.4+progress*.48)blip(180+progress*230,.026,.026);if(progress<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
+function reelClick(progress) {
+  try {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const snap = ctx.createOscillator();
+    const knock = ctx.createOscillator();
+    const snapGain = ctx.createGain();
+    const knockGain = ctx.createGain();
+    snap.type = 'square';
+    snap.frequency.setValueAtTime(1180 - progress * 250, now);
+    snap.frequency.exponentialRampToValueAtTime(460, now + .035);
+    snapGain.gain.setValueAtTime(.0001, now);
+    snapGain.gain.exponentialRampToValueAtTime(.075, now + .003);
+    snapGain.gain.exponentialRampToValueAtTime(.0001, now + .055);
+    knock.type = 'triangle';
+    knock.frequency.setValueAtTime(210, now);
+    knock.frequency.exponentialRampToValueAtTime(96, now + .07);
+    knockGain.gain.setValueAtTime(.0001, now);
+    knockGain.gain.exponentialRampToValueAtTime(.055, now + .006);
+    knockGain.gain.exponentialRampToValueAtTime(.0001, now + .08);
+    snap.connect(snapGain).connect(ctx.destination);
+    knock.connect(knockGain).connect(ctx.destination);
+    snap.start(now); snap.stop(now + .06);
+    knock.start(now); knock.stop(now + .09);
+  } catch {}
+}
+function tickSequence(duration, rows) {
+  for (let row = 1; row <= rows; row += 1) {
+    const progress = row / rows;
+    const delay = duration * (1 - Math.pow(1 - progress, 2.25));
+    window.setTimeout(() => reelClick(progress), delay);
+  }
+}
 function makeConfetti(){const field=document.querySelector('#confettiField');field.replaceChildren(...Array.from({length:115},(_,index)=>{const piece=document.createElement('i');piece.className='confetti';piece.style.setProperty('--x',`${Math.random()*100}vw`);piece.style.setProperty('--drift',`${(Math.random()-.5)*24}vw`);piece.style.setProperty('--r',`${Math.random()*360}deg`);piece.style.setProperty('--duration',`${1.8+Math.random()*1.8}s`);piece.style.setProperty('--c',['#e85e73','#f0ca67','#79b5eb','#74c29b','#b883d0'][index%5]);return piece;}));setTimeout(()=>field.replaceChildren(),4000);}
 async function loadMovieMetadata(movie) {
   const rating = document.querySelector('#imdbRating');
@@ -30,5 +62,5 @@ async function loadMovieMetadata(movie) {
   } catch { rating.textContent = 'Unavailable'; availability.textContent = 'Unavailable'; }
 }
 function showResult(movie){document.querySelector('#resultTitle').textContent=movie.title;document.querySelector('#resultYear').textContent=String(movie.year);const flash=document.querySelector('#colorFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');makeConfetti();fanfare();result.showModal();void loadMovieMetadata(movie);}
-function spin(){if(spinning)return;spinning=true;spinButton.disabled=true;spinNote.textContent='The lights are spinning…';const targetMovie=movies[Math.floor(Math.random()*movies.length)],targetIndex=buildReel(targetMovie),itemHeight=window.matchMedia('(max-width: 600px)').matches?50:70;reel.style.transition='none';reel.style.transform='translateY(0)';void reel.offsetWidth;reel.style.transition='transform 10s cubic-bezier(.08,.9,.12,1)';reel.style.transform=`translateY(-${targetIndex*itemHeight-itemHeight}px)`;tickSequence(9500);setTimeout(()=>{spinning=false;spinButton.disabled=false;spinNote.textContent='Fate has spoken.';showResult(targetMovie);},10000);}
+function spin(){if(spinning)return;spinning=true;spinButton.disabled=true;spinNote.textContent='The lights are spinning…';const targetMovie=movies[Math.floor(Math.random()*movies.length)],targetIndex=buildReel(targetMovie),itemHeight=window.matchMedia('(max-width: 600px)').matches?50:70;reel.style.transition='none';reel.style.transform='translateY(0)';void reel.offsetWidth;reel.style.transition='transform 10s cubic-bezier(.08,.9,.12,1)';reel.style.transform=`translateY(-${targetIndex*itemHeight-itemHeight}px)`;tickSequence(9500, targetIndex);setTimeout(()=>{spinning=false;spinButton.disabled=false;spinNote.textContent='Fate has spoken.';showResult(targetMovie);},10000);}
 spinButton.addEventListener('click',spin);document.querySelector('#closeResult').addEventListener('click',()=>result.close());document.querySelector('#spinAgain').addEventListener('click',()=>{result.close();spin();});buildReel(movies[Math.floor(Math.random()*movies.length)]);
