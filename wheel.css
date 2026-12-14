@@ -18,3 +18,7 @@
 .wheel-page .spin-button small{margin-top:.42rem;font-size:.46rem;letter-spacing:.13em}
 .spin-note{position:relative;bottom:auto;margin-top:13px}
 @media(max-width:600px){.wheel-stage{min-height:0;padding:1.2rem 0 2rem}.reel-cabinet{width:min(88vw,510px);height:345px;min-height:0;aspect-ratio:auto}.wheel-page .spin-button{width:145px;height:108px;margin-top:22px;transform:none!important}.wheel-page .spin-button:hover{transform:translateY(-2px)!important}}
+
+/* Center the active reel inside the gold cabinet */
+.reel-cabinet .reel-window{position:absolute;left:68px;right:68px;top:50%;width:auto;margin:0;transform:translateY(-50%) scale(1.08);transform-origin:center}
+@media(max-width:600px){.reel-cabinet .reel-window{left:48px;right:48px;top:50%;transform:translateY(-50%) scale(1.06)}}
