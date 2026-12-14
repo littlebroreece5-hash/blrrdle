@@ -1,3 +1,8 @@
+/* Leave room for the hat above the wordmark on narrow screens. */
+.topbar {
+  padding-top:24px;
+}
+
 .wordmark::before {
   top: -34px;
   background: url("santa-hat.svg") center / contain no-repeat !important;
