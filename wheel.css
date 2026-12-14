@@ -8,3 +8,13 @@
 .wheel-page .spin-button:hover{transform:translateY(-2px);box-shadow:0 6px 0 #612033,0 10px 18px #0009!important}
 .wheel-page .spin-button:active{transform:translateY(4px);box-shadow:0 1px 0 #612033!important}
 @media(max-width:600px){.wheel-stage{min-height:500px}.reel-cabinet{width:min(91vw,540px);min-height:0;aspect-ratio:1.42/1}.wheel-page .spin-button{bottom:0;transform:scale(.9)}.wheel-page .spin-button:hover{transform:translateY(-2px) scale(.9)}}
+
+/* Compact, centered arcade reel */
+.wheel-stage{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;padding:1.6rem 0 2.2rem}
+.reel-cabinet{box-sizing:border-box;width:min(88vw,600px);height:390px;min-height:0;aspect-ratio:auto;margin:0;padding:58px 68px 48px}
+.reel-window{width:auto;margin:0}
+.wheel-page .spin-button{position:relative!important;bottom:auto!important;display:block;width:154px;height:118px;margin:27px auto 0;padding:.9rem .6rem;border-radius:14px!important;background:linear-gradient(#d95a6d,#9c3248)!important;transform:none!important}
+.wheel-page .spin-button span{font-size:2.1rem;letter-spacing:.1em}
+.wheel-page .spin-button small{margin-top:.42rem;font-size:.46rem;letter-spacing:.13em}
+.spin-note{position:relative;bottom:auto;margin-top:13px}
+@media(max-width:600px){.wheel-stage{min-height:0;padding:1.2rem 0 2rem}.reel-cabinet{width:min(88vw,510px);height:345px;min-height:0;aspect-ratio:auto}.wheel-page .spin-button{width:145px;height:108px;margin-top:22px;transform:none!important}.wheel-page .spin-button:hover{transform:translateY(-2px)!important}}
