@@ -47,20 +47,19 @@ function tickSequence(duration, rows) {
   }
 }
 function makeConfetti(){const field=document.querySelector('#confettiField');field.replaceChildren(...Array.from({length:115},(_,index)=>{const piece=document.createElement('i');piece.className='confetti';piece.style.setProperty('--x',`${Math.random()*100}vw`);piece.style.setProperty('--drift',`${(Math.random()-.5)*24}vw`);piece.style.setProperty('--r',`${Math.random()*360}deg`);piece.style.setProperty('--duration',`${1.8+Math.random()*1.8}s`);piece.style.setProperty('--c',['#e85e73','#f0ca67','#79b5eb','#74c29b','#b883d0'][index%5]);return piece;}));setTimeout(()=>field.replaceChildren(),4000);}
-async function loadMovieMetadata(movie) {
+function loadMovieMetadata(movie) {
+  const query = encodeURIComponent(movie.title + ' ' + movie.year);
   const rating = document.querySelector('#imdbRating');
   const availability = document.querySelector('#watchAvailability');
+  const imdbLink = document.querySelector('#imdbLink');
   const watchLink = document.querySelector('#watchLink');
-  rating.textContent = 'Loading…'; availability.textContent = 'Loading…'; watchLink.hidden = true;
-  try {
-    const response = await fetch(movieMetadataEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: movie.title, year: movie.year, country: 'US' }) });
-    if (!response.ok) throw new Error('Metadata unavailable');
-    const metadata = await response.json();
-    rating.textContent = metadata.imdbRating ? metadata.imdbRating + '/10' : 'Not available';
-    availability.textContent = 'Search U.S. services';
-    if (metadata.watchUrl) { watchLink.href = metadata.watchUrl; watchLink.hidden = false; }
-  } catch { rating.textContent = 'Unavailable'; availability.textContent = 'Unavailable'; }
+  rating.textContent = 'IMDb';
+  imdbLink.href = 'https://www.imdb.com/find/?q=' + query + '&s=tt';
+  availability.textContent = 'U.S. streaming';
+  watchLink.href = 'https://www.justwatch.com/us/search?q=' + encodeURIComponent(movie.title);
+  imdbLink.hidden = false;
+  watchLink.hidden = false;
 }
-function showResult(movie){document.querySelector('#resultTitle').textContent=movie.title;document.querySelector('#resultYear').textContent=String(movie.year);const flash=document.querySelector('#colorFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');makeConfetti();fanfare();result.showModal();void loadMovieMetadata(movie);}
+function showResult(movie){document.querySelector('#resultTitle').textContent=movie.title;document.querySelector('#resultYear').textContent=String(movie.year);const flash=document.querySelector('#colorFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');makeConfetti();fanfare();result.showModal();loadMovieMetadata(movie);}
 function spin(){if(spinning)return;spinning=true;spinButton.disabled=true;spinNote.textContent='The lights are spinning…';const targetMovie=movies[Math.floor(Math.random()*movies.length)],targetIndex=buildReel(targetMovie),itemHeight=window.matchMedia('(max-width: 600px)').matches?50:70;reel.style.transition='none';reel.style.transform='translateY(0)';void reel.offsetWidth;reel.style.transition='transform 10s cubic-bezier(.08,.9,.12,1)';reel.style.transform=`translateY(-${targetIndex*itemHeight-itemHeight}px)`;tickSequence(9500, targetIndex);setTimeout(()=>{spinning=false;spinButton.disabled=false;spinNote.textContent='Fate has spoken.';showResult(targetMovie);},10000);}
 spinButton.addEventListener('click',spin);document.querySelector('#closeResult').addEventListener('click',()=>result.close());document.querySelector('#spinAgain').addEventListener('click',()=>{result.close();spin();});buildReel(movies[Math.floor(Math.random()*movies.length)]);
