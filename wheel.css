@@ -22,3 +22,7 @@
 /* Center the active reel inside the gold cabinet */
 .reel-cabinet .reel-window{position:absolute;left:68px;right:68px;top:50%;width:auto;margin:0;transform:translateY(-50%) scale(1.08);transform-origin:center}
 @media(max-width:600px){.reel-cabinet .reel-window{left:48px;right:48px;top:50%;transform:translateY(-50%) scale(1.06)}}
+
+/* Split the reel position between its original and centered placements */
+.reel-cabinet .reel-window{top:38%}
+@media(max-width:600px){.reel-cabinet .reel-window{top:38%}}
