@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=wheel-button-v3" />
+    <link rel="stylesheet" href="style.css?v=wheel-discovery-v1" />
     <link rel="stylesheet" href="holiday-hat.css?v=holiday-v6" />
   </head>
   <body>
@@ -20,21 +20,26 @@
       <header class="topbar">
         <a class="wordmark" href="#" aria-label="Blrrdle home">Blrrdle</a>
         <div class="header-actions">
-          <a class="archive-button wheel-button" href="/wheel.html" aria-label="Open Wheel Night movie picker" title="Wheel Night">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <g stroke="#0d1118" stroke-width=".65" stroke-linejoin="round">
-                <path fill="#ff6582" d="M12 12V4.5a7.5 7.5 0 0 1 6.495 3.75Z"/>
-                <path fill="#ffcc67" d="m12 12 6.495-3.75a7.5 7.5 0 0 1 0 7.5Z"/>
-                <path fill="#66dcb8" d="m12 12 6.495 3.75A7.5 7.5 0 0 1 12 19.5Z"/>
-                <path fill="#619cf2" d="M12 12v7.5a7.5 7.5 0 0 1-6.495-3.75Z"/>
-                <path fill="#b47de7" d="m12 12-6.495 3.75a7.5 7.5 0 0 1 0-7.5Z"/>
-                <path fill="#ef7ec8" d="M12 12 5.505 8.25A7.5 7.5 0 0 1 12 4.5Z"/>
-              </g>
-              <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1"/>
-              <circle cx="12" cy="12" r="1.25" fill="#f1ede4" stroke="#0d1118" stroke-width=".7"/>
-              <path d="m10 2 2 3 2-3Z" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
+          <div class="wheel-slot">
+            <div class="wheel-access">
+              <a class="archive-button wheel-button" href="/wheel.html" aria-label="Open Wheel Night movie picker" title="Wheel Night">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <g stroke="#0d1118" stroke-width=".65" stroke-linejoin="round">
+                    <path fill="#ff6582" d="M12 12V4.5a7.5 7.5 0 0 1 6.495 3.75Z"/>
+                    <path fill="#ffcc67" d="m12 12 6.495-3.75a7.5 7.5 0 0 1 0 7.5Z"/>
+                    <path fill="#66dcb8" d="m12 12 6.495 3.75A7.5 7.5 0 0 1 12 19.5Z"/>
+                    <path fill="#619cf2" d="M12 12v7.5a7.5 7.5 0 0 1-6.495-3.75Z"/>
+                    <path fill="#b47de7" d="m12 12-6.495 3.75a7.5 7.5 0 0 1 0-7.5Z"/>
+                    <path fill="#ef7ec8" d="M12 12 5.505 8.25A7.5 7.5 0 0 1 12 4.5Z"/>
+                  </g>
+                  <circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1"/>
+                  <circle cx="12" cy="12" r="1.25" fill="#f1ede4" stroke="#0d1118" stroke-width=".7"/>
+                  <path d="m10 2 2 3 2-3Z" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a class="wheel-promo" id="wheelPromo" href="/wheel.html" hidden><span>New</span> · Try the wheel</a>
+            </div>
+          </div>
           <button class="archive-button" id="archiveButton" aria-label="Past puzzles">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="1.5"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17"/></svg>
           </button>
@@ -126,6 +131,7 @@
       <button class="dialog-cta" id="resultShare">Share result</button>
       <button class="result-close" id="closeResult">Close</button>
     </dialog>
+    <script src="wheel-discovery.js?v=1"></script>
     <script src="main.js?v=suggestions-v11"></script>
   </body>
 </html>

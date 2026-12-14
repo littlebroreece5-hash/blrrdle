@@ -177,3 +177,41 @@ body::before {
 @media (prefers-reduced-motion:reduce) {
   .wheel-button svg { animation:none; }
 }
+
+/* Reserve the icon's place in the header when it floats above scrolled content. */
+.wheel-slot { position:relative; width:29px; height:29px; flex:0 0 29px; }
+.wheel-access { position:relative; width:29px; height:29px; z-index:5; }
+.wheel-access.is-pinned {
+  position:fixed;
+  top:calc(16px + env(safe-area-inset-top,0px));
+  right:max(44px,calc((100vw - 1120px)/2 + 44px));
+}
+.wheel-access.is-pinned .wheel-button {
+  background:var(--cream);
+  box-shadow:0 3px 14px #0009;
+}
+.wheel-promo {
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  display:block;
+  width:max-content;
+  padding:7px 10px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  color:var(--ink);
+  background:var(--cream);
+  box-shadow:0 4px 14px #0005;
+  font:400 9px/1.3 "DM Mono",monospace;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.wheel-promo[hidden] { display:none; }
+.wheel-promo span { color:#ff8ca1; font-weight:500; }
+.wheel-promo:hover { border-color:var(--orange); }
+.wheel-promo:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+@media (max-width:600px) {
+  .wheel-access.is-pinned { right:max(18px,env(safe-area-inset-right,0px)); }
+}
+
+:root { --wheel-safe-top:env(safe-area-inset-top,0px); }
