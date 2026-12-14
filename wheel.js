@@ -5,6 +5,7 @@ const reel = document.querySelector('#titleReel');
 const spinButton = document.querySelector('#spinButton');
 const spinNote = document.querySelector('#spinNote');
 const result = document.querySelector('#movieResult');
+const movieMetadataEndpoint = 'https://qgomsmdzbxlujbtgebdw.supabase.co/functions/v1/movie-night-meta';
 let spinning = false;
 let audioContext;
 const shuffle = (items) => [...items].sort(() => Math.random() - .5);
@@ -14,6 +15,20 @@ function fanfare(){[523,659,784,1047].forEach((f,index)=>setTimeout(()=>blip(f,.
 function buildReel(target){const filler=shuffle(movies.filter((movie)=>movie.title!==target.title)).slice(0,29);const items=[...filler.slice(0,23),target,...filler.slice(23),...shuffle(movies).slice(0,8)];reel.replaceChildren(...items.map((movie)=>{const item=document.createElement('div');item.className='reel-item';item.textContent=movie.title;return item;}));return 23;}
 function tickSequence(duration){const started=performance.now();const run=(now)=>{const progress=Math.min(1,(now-started)/duration);if(Math.random()>.4+progress*.48)blip(180+progress*230,.026,.026);if(progress<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
 function makeConfetti(){const field=document.querySelector('#confettiField');field.replaceChildren(...Array.from({length:115},(_,index)=>{const piece=document.createElement('i');piece.className='confetti';piece.style.setProperty('--x',`${Math.random()*100}vw`);piece.style.setProperty('--drift',`${(Math.random()-.5)*24}vw`);piece.style.setProperty('--r',`${Math.random()*360}deg`);piece.style.setProperty('--duration',`${1.8+Math.random()*1.8}s`);piece.style.setProperty('--c',['#e85e73','#f0ca67','#79b5eb','#74c29b','#b883d0'][index%5]);return piece;}));setTimeout(()=>field.replaceChildren(),4000);}
-function showResult(movie){document.querySelector('#resultTitle').textContent=movie.title;document.querySelector('#resultYear').textContent=String(movie.year);document.querySelector('#imdbRating').textContent='—';document.querySelector('#watchAvailability').textContent='—';const flash=document.querySelector('#colorFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');makeConfetti();fanfare();result.showModal();}
+async function loadMovieMetadata(movie) {
+  const rating = document.querySelector('#imdbRating');
+  const availability = document.querySelector('#watchAvailability');
+  const watchLink = document.querySelector('#watchLink');
+  rating.textContent = 'Loading…'; availability.textContent = 'Loading…'; watchLink.hidden = true;
+  try {
+    const response = await fetch(movieMetadataEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: movie.title, year: movie.year, country: 'US' }) });
+    if (!response.ok) throw new Error('Metadata unavailable');
+    const metadata = await response.json();
+    rating.textContent = metadata.imdbRating ? metadata.imdbRating + '/10' : 'Not available';
+    availability.textContent = 'Search U.S. services';
+    if (metadata.watchUrl) { watchLink.href = metadata.watchUrl; watchLink.hidden = false; }
+  } catch { rating.textContent = 'Unavailable'; availability.textContent = 'Unavailable'; }
+}
+function showResult(movie){document.querySelector('#resultTitle').textContent=movie.title;document.querySelector('#resultYear').textContent=String(movie.year);const flash=document.querySelector('#colorFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');makeConfetti();fanfare();result.showModal();void loadMovieMetadata(movie);}
 function spin(){if(spinning)return;spinning=true;spinButton.disabled=true;spinNote.textContent='The lights are spinning…';const targetMovie=movies[Math.floor(Math.random()*movies.length)],targetIndex=buildReel(targetMovie),itemHeight=window.matchMedia('(max-width: 600px)').matches?50:70;reel.style.transition='none';reel.style.transform='translateY(0)';void reel.offsetWidth;reel.style.transition='transform 10s cubic-bezier(.08,.9,.12,1)';reel.style.transform=`translateY(-${targetIndex*itemHeight-itemHeight}px)`;tickSequence(9500);setTimeout(()=>{spinning=false;spinButton.disabled=false;spinNote.textContent='Fate has spoken.';showResult(targetMovie);},10000);}
 spinButton.addEventListener('click',spin);document.querySelector('#closeResult').addEventListener('click',()=>result.close());document.querySelector('#spinAgain').addEventListener('click',()=>{result.close();spin();});buildReel(movies[Math.floor(Math.random()*movies.length)]);
