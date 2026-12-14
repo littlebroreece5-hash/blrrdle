@@ -26,3 +26,6 @@
 /* Split the reel position between its original and centered placements */
 .reel-cabinet .reel-window{top:38%}
 @media(max-width:600px){.reel-cabinet .reel-window{top:38%}}
+
+.movie-details .watch-link{display:inline-block;margin-top:.58rem;color:#dfe8ff;font:500 .59rem "DM Mono",monospace;text-decoration:none;border-bottom:1px solid #7892c1}
+.movie-details .watch-link:hover{color:#fff4cc;border-color:#fff4cc}
