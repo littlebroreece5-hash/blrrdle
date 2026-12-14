@@ -42,7 +42,7 @@ function reelClick(progress) {
 function tickSequence(duration, rows) {
   for (let row = 1; row <= rows; row += 1) {
     const progress = row / rows;
-    const delay = duration * (1 - Math.pow(1 - progress, 2.25));
+    const delay = duration * Math.pow(progress, 2.25);
     window.setTimeout(() => reelClick(progress), delay);
   }
 }
