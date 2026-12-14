@@ -9,7 +9,13 @@ const movieMetadataEndpoint = 'https://qgomsmdzbxlujbtgebdw.supabase.co/function
 let spinning = false;
 let audioContext;
 const shuffle = (items) => [...items].sort(() => Math.random() - .5);
-function getAudioContext(){if(!audioContext) audioContext=new(window.AudioContext||window.webkitAudioContext)();return audioContext;}
+function getAudioContext() {
+  if (!audioContext || audioContext.state === 'closed') {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+  return audioContext;
+}
 function blip(frequency,duration,gain=.045){try{const ctx=getAudioContext(),now=ctx.currentTime,oscillator=ctx.createOscillator(),volume=ctx.createGain();oscillator.type='triangle';oscillator.frequency.setValueAtTime(frequency,now);volume.gain.setValueAtTime(.0001,now);volume.gain.exponentialRampToValueAtTime(gain,now+.008);volume.gain.exponentialRampToValueAtTime(.0001,now+duration);oscillator.connect(volume).connect(ctx.destination);oscillator.start(now);oscillator.stop(now+duration+.01);}catch{}}
 function fanfare(){[523,659,784,1047].forEach((f,index)=>setTimeout(()=>blip(f,.22,.075),index*90));}
 function buildReel(target){const filler=shuffle(movies.filter((movie)=>movie.title!==target.title)).slice(0,29);const items=[...filler.slice(0,23),target,...filler.slice(23),...shuffle(movies).slice(0,8)];reel.replaceChildren(...items.map((movie)=>{const item=document.createElement('div');item.className='reel-item';item.textContent=movie.title;return item;}));return 23;}
@@ -39,12 +45,36 @@ function reelClick(progress) {
     knock.start(now); knock.stop(now + .09);
   } catch {}
 }
-function tickSequence(duration, rows) {
-  for (let row = 1; row <= rows; row += 1) {
-    const progress = row / rows;
-    const delay = duration * Math.pow(progress, 2.25);
-    window.setTimeout(() => reelClick(progress), delay);
+function trackReelTicks(rows, itemHeight) {
+  let lastRow = 0;
+  let frameId;
+  let stopped = false;
+
+  function samplePosition() {
+    // Read the rendered transition: the sound follows the movie, including its easing.
+    const transform = getComputedStyle(reel).transform;
+    const offset = transform === 'none' ? 0 : -new DOMMatrixReadOnly(transform).m42;
+    const row = Math.min(rows, Math.max(0, Math.floor((offset + .01) / itemHeight)));
+    if (row > lastRow) {
+      lastRow = row;
+      // If rendering was paused, play only the current crossing rather than a burst.
+      if (!document.hidden) reelClick(row / rows);
+    }
   }
+
+  function followFrame() {
+    if (stopped) return;
+    samplePosition();
+    frameId = requestAnimationFrame(followFrame);
+  }
+  frameId = requestAnimationFrame(followFrame);
+
+  return function stopTracking() {
+    if (stopped) return;
+    stopped = true;
+    cancelAnimationFrame(frameId);
+    samplePosition();
+  };
 }
 function makeConfetti(){const field=document.querySelector('#confettiField');field.replaceChildren(...Array.from({length:115},(_,index)=>{const piece=document.createElement('i');piece.className='confetti';piece.style.setProperty('--x',`${Math.random()*100}vw`);piece.style.setProperty('--drift',`${(Math.random()-.5)*24}vw`);piece.style.setProperty('--r',`${Math.random()*360}deg`);piece.style.setProperty('--duration',`${1.8+Math.random()*1.8}s`);piece.style.setProperty('--c',['#e85e73','#f0ca67','#79b5eb','#74c29b','#b883d0'][index%5]);return piece;}));setTimeout(()=>field.replaceChildren(),4000);}
 function loadMovieMetadata(movie) {
@@ -57,5 +87,46 @@ function loadMovieMetadata(movie) {
   watchLink.hidden = false;
 }
 function showResult(movie){document.querySelector('#resultTitle').textContent=movie.title;document.querySelector('#resultYear').textContent=String(movie.year);const flash=document.querySelector('#colorFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');makeConfetti();fanfare();result.showModal();loadMovieMetadata(movie);}
-function spin(){if(spinning)return;spinning=true;window.dispatchEvent(new Event('wheel:spin'));spinButton.disabled=true;spinNote.textContent='The lights are spinning…';const targetMovie=movies[Math.floor(Math.random()*movies.length)],targetIndex=buildReel(targetMovie),itemHeight=window.matchMedia('(max-width: 600px)').matches?50:70;reel.style.transition='none';reel.style.transform='translateY(0)';void reel.offsetWidth;reel.style.transition='transform 10s cubic-bezier(.08,.9,.12,1)';reel.style.transform=`translateY(-${targetIndex*itemHeight-itemHeight}px)`;tickSequence(9500, targetIndex);setTimeout(()=>{spinning=false;spinButton.disabled=false;spinNote.textContent='Fate has spoken.';showResult(targetMovie);},10000);}
+function spin() {
+  if (spinning) return;
+  spinning = true;
+  window.dispatchEvent(new Event('wheel:spin'));
+  spinButton.disabled = true;
+  spinNote.textContent = 'The lights are spinning…';
+  // Unlock audio during the click gesture, before animation-frame callbacks run.
+  try { getAudioContext(); } catch { /* The reel also works without audio. */ }
+
+  const targetMovie = movies[Math.floor(Math.random() * movies.length)];
+  const targetIndex = buildReel(targetMovie);
+  const itemHeight = reel.firstElementChild.offsetHeight;
+  // The second row starts inside the selection frame.
+  const travelRows = targetIndex - 1;
+  const duration = 10000;
+  reel.style.transition = 'none';
+  reel.style.transform = 'translateY(0)';
+  void reel.offsetWidth;
+
+  const stopTicks = trackReelTicks(travelRows, itemHeight);
+  let finished = false;
+  let fallbackTimer;
+  function finishSpin() {
+    if (finished) return;
+    finished = true;
+    clearTimeout(fallbackTimer);
+    reel.removeEventListener('transitionend', onTransitionEnd);
+    stopTicks();
+    spinning = false;
+    spinButton.disabled = false;
+    spinNote.textContent = 'Fate has spoken.';
+    showResult(targetMovie);
+  }
+  function onTransitionEnd(event) {
+    if (event.target === reel && event.propertyName === 'transform') finishSpin();
+  }
+  reel.addEventListener('transitionend', onTransitionEnd);
+  reel.style.transition = `transform ${duration}ms cubic-bezier(.08,.9,.12,1)`;
+  reel.style.transform = `translateY(-${travelRows * itemHeight}px)`;
+  // A hidden tab may not deliver transitionend until it is shown again.
+  fallbackTimer = setTimeout(finishSpin, duration + 100);
+}
 spinButton.addEventListener('click',spin);document.querySelector('#closeResult').addEventListener('click',()=>result.close());document.querySelector('#spinAgain').addEventListener('click',()=>{result.close();spin();});buildReel(movies[Math.floor(Math.random()*movies.length)]);
