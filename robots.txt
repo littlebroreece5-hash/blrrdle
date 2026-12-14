@@ -1,7 +1,9 @@
 User-agent: *
+Disallow: /cdn-cgi/
 Allow: /
 
 User-agent: OAI-SearchBot
+Disallow: /cdn-cgi/
 Allow: /
 
 Sitemap: https://blrrdle.com/sitemap.xml
