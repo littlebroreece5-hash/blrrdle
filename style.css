@@ -158,34 +158,54 @@ iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
 }
 
 
-/* A small rainbow wheel keeps the movie picker one tap away. */
+/* Keep the movie picker visible and named beside the archive and help buttons. */
 .wheel-button {
-  width:29px;
-  height:29px;
+  display:inline-flex;
+  flex-shrink:0;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:36px;
+  padding:4px 9px 4px 5px;
+  border:1px solid #9eb9df;
+  border-radius:999px;
+  color:#f1ede4;
+  background:#182334;
+  box-shadow:0 0 12px #7dbbff33;
+  font:500 10px/1 "DM Mono",monospace;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.wheel-button-icon {
+  width:26px;
+  height:26px;
+  flex-shrink:0;
   display:grid;
   place-items:center;
   border:1px solid #ffffffa8;
-  border-radius:100%;
-  color:#fff;
+  border-radius:50%;
   background:conic-gradient(#ff6582,#ffcc67,#66dcb8,#619cf2,#b47de7,#ff6582);
-  box-shadow:0 0 0 1px #121a28,0 0 10px #7dbbff66;
   animation:wheel-button-rainbow 3.4s ease-in-out infinite;
 }
 .wheel-button svg {
-  width:16px;
-  height:16px;
-  fill:#101827cc;
-  stroke:#fff;
-  stroke-width:1.45;
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:#101827;
+  stroke-width:1.5;
   stroke-linecap:round;
 }
-.wheel-button:hover,
-.wheel-button:focus-visible { animation-play-state:paused; transform:scale(1.1); }
+.wheel-button:hover { background:#26374e; border-color:#fff; }
+.wheel-button:hover .wheel-button-icon { animation-play-state:paused; }
 .wheel-button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 @keyframes wheel-button-rainbow {
-  0%,100% { filter:saturate(.75) brightness(.85); opacity:.68; }
-  50% { filter:saturate(1.3) brightness(1.15) hue-rotate(35deg); opacity:1; }
+  0%,100% { filter:saturate(.9) brightness(1); }
+  50% { filter:saturate(1.3) brightness(1.15) hue-rotate(35deg); }
+}
+@media (max-width:360px) {
+  .header-actions { gap:6px; }
+  .wheel-button { gap:5px; padding-right:7px; font-size:9px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .wheel-button { animation:none; opacity:1; }
+  .wheel-button-icon { animation:none; }
 }
