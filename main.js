@@ -434,11 +434,17 @@ function finish(won) {
   hideSuggestions();
   $('#frameStatus').textContent = won ? 'That’s it.' : 'Tomorrow brings another frame.';
   feedback.className = `feedback ${won ? 'success' : 'failure'}`;
-  feedback.innerHTML = won
-    ? `Correct — <em>${puzzle.title}</em> is today’s film.`
-    : puzzle.title
-      ? `Today’s film was <em>${puzzle.title}</em>.`
-      : 'No luck today. A fresh puzzle arrives tomorrow.';
+  if (won || puzzle.title) {
+    const title = document.createElement('em');
+    title.textContent = String(puzzle.title ?? '');
+    feedback.replaceChildren(
+      document.createTextNode(won ? 'Correct — ' : 'Today’s film was '),
+      title,
+      document.createTextNode(won ? ' is today’s film.' : '.'),
+    );
+  } else {
+    feedback.textContent = 'No luck today. A fresh puzzle arrives tomorrow.';
+  }
   const isCurrentDailyPuzzle = String(puzzle.number) === todayPuzzleNumber;
   if (won) {
     playerStats = { ...playerStats, wins: playerStats.wins + 1, plays: playerStats.plays + 1 };
@@ -743,7 +749,11 @@ async function renderArchive() {
     const done = localStorage.getItem(`blrrdle-complete-${archivePuzzle.puzzle_number}`) === 'true';
     const isToday = String(archivePuzzle.puzzle_number) === todayPuzzleNumber;
     const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${archivePuzzle.puzzle_date}T00:00:00Z`));
-    item.innerHTML = `<span>#${archivePuzzle.puzzle_number}</span><em>${date}${done ? ' · Completed' : ''}</em>`;
+    const number = document.createElement('span');
+    number.textContent = '#' + String(archivePuzzle.puzzle_number);
+    const label = document.createElement('em');
+    label.textContent = date + (done ? ' · Completed' : '');
+    item.append(number, label);
     if (isToday || !done) {
       const play = document.createElement('button');
       play.type = 'button';

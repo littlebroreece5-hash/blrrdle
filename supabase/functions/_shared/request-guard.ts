@@ -74,6 +74,7 @@ export function withRequestGuard(handler: Handler, options: GuardOptions) {
     'Content-Type': 'application/json',
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
   };
   const reject = (status: number, error: string) => new Response(JSON.stringify({ error }), {
     status,
@@ -93,7 +94,16 @@ export function withRequestGuard(handler: Handler, options: GuardOptions) {
     active += 1;
     try {
       const body = request.method === 'POST' ? await readJson(request, options.maxBodyBytes ?? 4096) : {};
-      return await handler(request, body);
+      const response = await handler(request, body);
+      const responseHeaders = new Headers(response.headers);
+      responseHeaders.set('Cache-Control', 'no-store');
+      responseHeaders.set('X-Content-Type-Options', 'nosniff');
+      responseHeaders.set('Referrer-Policy', 'no-referrer');
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: responseHeaders,
+      });
     } catch (error) {
       if (error instanceof InputError) return reject(error.status, error.message);
       return reject(500, 'Unable to process this request.');
