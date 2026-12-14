@@ -7,104 +7,19 @@ const wheelAdditions = [
 ];
 
 const movies = [...new Map([...coreMovies, ...wheelAdditions].map(([title, year]) => [title, { title, year }])).values()];
-const wheel = document.querySelector('#movieWheel');
+const reel = document.querySelector('#titleReel');
 const spinButton = document.querySelector('#spinButton');
 const spinNote = document.querySelector('#spinNote');
 const result = document.querySelector('#movieResult');
-let currentRotation = 0;
-let currentChoices = [];
 let spinning = false;
 let audioContext;
-
 const shuffle = (items) => [...items].sort(() => Math.random() - .5);
-const titleSearch = (title, source) => source + encodeURIComponent(title);
-const movieLinks = (title) => ({
-  imdb: titleSearch(title + ' IMDb rating', 'https://www.google.com/search?q='),
-  justWatch: titleSearch(title + ' where to watch streaming', 'https://www.google.com/search?q='),
-  googleTv: titleSearch(title + ' Google TV streaming', 'https://www.google.com/search?q='),
-  appleTv: titleSearch(title + ' Apple TV streaming', 'https://www.google.com/search?q=')
-});
-
-function getAudioContext() {
-  if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  return audioContext;
-}
-function blip(frequency, duration, gain = .045) {
-  try {
-    const ctx = getAudioContext(); const now = ctx.currentTime;
-    const oscillator = ctx.createOscillator(); const volume = ctx.createGain();
-    oscillator.type = 'triangle'; oscillator.frequency.setValueAtTime(frequency, now);
-    volume.gain.setValueAtTime(.0001, now); volume.gain.exponentialRampToValueAtTime(gain, now + .008); volume.gain.exponentialRampToValueAtTime(.0001, now + duration);
-    oscillator.connect(volume).connect(ctx.destination); oscillator.start(now); oscillator.stop(now + duration + .01);
-  } catch {}
-}
-function fanfare() { [523,659,784,1047].forEach((f, index) => setTimeout(() => blip(f,.22,.075), index * 90)); }
-
-function populateWheel() {
-  currentChoices = shuffle(movies).slice(0, 12);
-  wheel.replaceChildren(...currentChoices.map((movie, index) => {
-    const label = document.createElement('span');
-    label.className = 'wheel-label';
-    label.textContent = movie.title;
-    label.style.setProperty('--angle', `${index * 30}deg`);
-    return label;
-  }));
-}
-function tickSequence(duration) {
-  const started = performance.now();
-  const run = (now) => {
-    const progress = Math.min(1, (now - started) / duration);
-    if (Math.random() > .4 + progress * .48) blip(180 + progress * 230, .026, .026);
-    if (progress < 1) requestAnimationFrame(run);
-  };
-  requestAnimationFrame(run);
-}
-function makeConfetti() {
-  const field = document.querySelector('#confettiField');
-  field.replaceChildren(...Array.from({ length: 115 }, (_, index) => {
-    const piece = document.createElement('i'); piece.className = 'confetti';
-    piece.style.setProperty('--x', `${Math.random() * 100}vw`);
-    piece.style.setProperty('--drift', `${(Math.random() - .5) * 24}vw`);
-    piece.style.setProperty('--r', `${Math.random() * 360}deg`);
-    piece.style.setProperty('--duration', `${1.8 + Math.random() * 1.8}s`);
-    piece.style.setProperty('--c', ['#e85e73','#f0ca67','#79b5eb','#74c29b','#b883d0'][index % 5]);
-    return piece;
-  }));
-  setTimeout(() => field.replaceChildren(), 4000);
-}
-function showResult(movie) {
-  const links = movieLinks(movie.title);
-  document.querySelector('#resultTitle').textContent = movie.title;
-  document.querySelector('#resultYear').textContent = String(movie.year);
-  document.querySelector('#imdbRating').textContent = 'Google search';
-  document.querySelector('#imdbLink').href = links.imdb;
-  document.querySelector('#justWatchLink').href = links.justWatch;
-  document.querySelector('#googleTvLink').href = links.googleTv;
-  document.querySelector('#appleTvLink').href = links.appleTv;
-  document.querySelector('#colorFlash').classList.remove('active');
-  void document.querySelector('#colorFlash').offsetWidth;
-  document.querySelector('#colorFlash').classList.add('active');
-  makeConfetti(); fanfare(); result.showModal();
-}
-function spin() {
-  if (spinning) return;
-  spinning = true; spinButton.disabled = true; spinNote.textContent = 'The lights are spinning…';
-  const winnerIndex = Math.floor(Math.random() * currentChoices.length);
-  const targetMovie = currentChoices[winnerIndex];
-  const step = 360 / currentChoices.length;
-  const currentNormalized = ((currentRotation % 360) + 360) % 360;
-  const landingAngle = (360 - ((currentNormalized + winnerIndex * step) % 360)) % 360;
-  currentRotation += 2160 + landingAngle;
-  wheel.style.transition = 'transform 6.5s cubic-bezier(.12,.78,.08,1)';
-  wheel.style.transform = `rotate(${currentRotation}deg)`;
-  tickSequence(6000);
-  setTimeout(() => {
-    spinning = false; spinButton.disabled = false; spinNote.textContent = 'Fate has spoken.';
-    showResult(targetMovie);
-    setTimeout(populateWheel, 350);
-  }, 6500);
-}
-spinButton.addEventListener('click', spin);
-document.querySelector('#closeResult').addEventListener('click', () => result.close());
-document.querySelector('#spinAgain').addEventListener('click', () => { result.close(); spin(); });
-populateWheel();
+function getAudioContext(){if(!audioContext) audioContext=new(window.AudioContext||window.webkitAudioContext)();return audioContext;}
+function blip(frequency,duration,gain=.045){try{const ctx=getAudioContext(),now=ctx.currentTime,oscillator=ctx.createOscillator(),volume=ctx.createGain();oscillator.type='triangle';oscillator.frequency.setValueAtTime(frequency,now);volume.gain.setValueAtTime(.0001,now);volume.gain.exponentialRampToValueAtTime(gain,now+.008);volume.gain.exponentialRampToValueAtTime(.0001,now+duration);oscillator.connect(volume).connect(ctx.destination);oscillator.start(now);oscillator.stop(now+duration+.01);}catch{}}
+function fanfare(){[523,659,784,1047].forEach((f,index)=>setTimeout(()=>blip(f,.22,.075),index*90));}
+function buildReel(target){const filler=shuffle(movies.filter((movie)=>movie.title!==target.title)).slice(0,29);const items=[...filler.slice(0,23),target,...filler.slice(23),...shuffle(movies).slice(0,8)];reel.replaceChildren(...items.map((movie)=>{const item=document.createElement('div');item.className='reel-item';item.textContent=movie.title;return item;}));return 23;}
+function tickSequence(duration){const started=performance.now();const run=(now)=>{const progress=Math.min(1,(now-started)/duration);if(Math.random()>.4+progress*.48)blip(180+progress*230,.026,.026);if(progress<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
+function makeConfetti(){const field=document.querySelector('#confettiField');field.replaceChildren(...Array.from({length:115},(_,index)=>{const piece=document.createElement('i');piece.className='confetti';piece.style.setProperty('--x',`${Math.random()*100}vw`);piece.style.setProperty('--drift',`${(Math.random()-.5)*24}vw`);piece.style.setProperty('--r',`${Math.random()*360}deg`);piece.style.setProperty('--duration',`${1.8+Math.random()*1.8}s`);piece.style.setProperty('--c',['#e85e73','#f0ca67','#79b5eb','#74c29b','#b883d0'][index%5]);return piece;}));setTimeout(()=>field.replaceChildren(),4000);}
+function showResult(movie){document.querySelector('#resultTitle').textContent=movie.title;document.querySelector('#resultYear').textContent=String(movie.year);document.querySelector('#imdbRating').textContent='—';document.querySelector('#watchAvailability').textContent='—';const flash=document.querySelector('#colorFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');makeConfetti();fanfare();result.showModal();}
+function spin(){if(spinning)return;spinning=true;spinButton.disabled=true;spinNote.textContent='The lights are spinning…';const targetMovie=movies[Math.floor(Math.random()*movies.length)],targetIndex=buildReel(targetMovie),itemHeight=window.matchMedia('(max-width: 600px)').matches?50:70;reel.style.transition='none';reel.style.transform='translateY(0)';void reel.offsetWidth;reel.style.transition='transform 6.5s cubic-bezier(.12,.78,.08,1)';reel.style.transform=`translateY(-${targetIndex*itemHeight-itemHeight}px)`;tickSequence(6000);setTimeout(()=>{spinning=false;spinButton.disabled=false;spinNote.textContent='Fate has spoken.';showResult(targetMovie);},6500);}
+spinButton.addEventListener('click',spin);document.querySelector('#closeResult').addEventListener('click',()=>result.close());document.querySelector('#spinAgain').addEventListener('click',()=>{result.close();spin();});buildReel(movies[Math.floor(Math.random()*movies.length)]);
