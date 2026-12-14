@@ -1,3 +1,4 @@
+import { withRequestGuard } from '../_shared/request-guard.ts';
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -8,7 +9,7 @@ const respond = (body: unknown, status = 200) => new Response(JSON.stringify(bod
   headers: { ...corsHeaders, 'Content-Type': 'application/json' },
 });
 
-Deno.serve(async (request) => {
+Deno.serve(withRequestGuard(async (request, body) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (request.method !== 'POST') return respond({ error: 'Method not allowed' }, 405);
 
@@ -16,7 +17,7 @@ Deno.serve(async (request) => {
   if (!apiKey) return respond({ error: 'Movie metadata is not configured' }, 503);
 
   try {
-    const { title, year, country = 'US' } = await request.json();
+    const { title, year, country = 'US' } = body;
     if (typeof title !== 'string' || !title.trim()) return respond({ error: 'A movie title is required' }, 400);
     const params = new URLSearchParams({ apikey: apiKey, t: title.trim(), type: 'movie' });
     if (typeof year === 'number' || typeof year === 'string') params.set('y', String(year));
@@ -33,4 +34,4 @@ Deno.serve(async (request) => {
     console.error(error);
     return respond({ error: 'Unable to load movie metadata' }, 502);
   }
-});
+}, { methods: ['POST'] }));

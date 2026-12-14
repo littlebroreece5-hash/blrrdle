@@ -1,3 +1,4 @@
+import { withRequestGuard } from '../_shared/request-guard.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const headers = {
@@ -9,13 +10,12 @@ const headers = {
 };
 const respond = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
 
-Deno.serve(async (request) => {
+Deno.serve(withRequestGuard(async (request, body) => {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (request.method !== 'GET' && request.method !== 'POST') return respond({ error: 'Method not allowed.' }, 405);
   try {
     let spinId: string | null = null;
     if (request.method === 'POST') {
-      const body = await request.json().catch(() => null);
       if (typeof body?.spinId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.spinId)) {
         return respond({ error: 'A valid spin ID is required.' }, 400);
       }
@@ -34,4 +34,4 @@ Deno.serve(async (request) => {
   } catch {
     return respond({ error: 'Spin count is temporarily unavailable.' }, 503);
   }
-});
+}, { methods: ['GET', 'POST'] }));

@@ -1,3 +1,4 @@
+import { withRequestGuard } from '../_shared/request-guard.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const corsHeaders = {
@@ -13,14 +14,13 @@ const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '
 const validPlayerId = (value: unknown): value is string =>
   typeof value === 'string' && value.length >= 8 && value.length <= 128;
 
-Deno.serve(async (request) => {
+Deno.serve(withRequestGuard(async (request, body) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   const supabase = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '');
   const dateParts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
   const date = Object.fromEntries(dateParts.map(({ type, value }) => [type, value]));
   const today = date.year + '-' + date.month + '-' + date.day;
   const url = new URL(request.url);
-  const body = request.method === 'POST' ? await request.json().catch(() => ({})) : {};
   const { action, value, puzzleNumber, attempt, playerId } = body;
 
   if (action === 'archive') {
@@ -75,4 +75,4 @@ Deno.serve(async (request) => {
   if (action === 'hint' && value === 'year') return respond({ value: puzzle.release_year });
   if (action === 'hint' && value === 'genre') return respond({ value: puzzle.genre });
   return respond({ error: 'Unknown request.' }, 400);
-});
+}, { methods: ['GET', 'POST'] }));

@@ -1,7 +1,17 @@
 project_id = "blrrdle"
 
-# Deploy only the new counter; existing Edge Functions keep their current settings.
+# These public endpoints accept anonymous gameplay requests; each applies request guards.
 [functions.wheel-spins]
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/wheel-spins/index.ts"
+
+[functions.daily-puzzle]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/daily-puzzle/index.ts"
+
+[functions.movie-night-meta]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/movie-night-meta/index.ts"
