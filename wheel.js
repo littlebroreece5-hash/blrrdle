@@ -19,10 +19,10 @@ let audioContext;
 const shuffle = (items) => [...items].sort(() => Math.random() - .5);
 const titleSearch = (title, source) => source + encodeURIComponent(title);
 const movieLinks = (title) => ({
-  imdb: titleSearch(title, 'https://www.imdb.com/find/?q='),
-  justWatch: titleSearch(title, 'https://www.justwatch.com/us/search?q='),
-  googleTv: titleSearch(title, 'https://play.google.com/store/search?q='),
-  appleTv: titleSearch(title, 'https://tv.apple.com/us/search?term=')
+  imdb: titleSearch(title + ' IMDb rating', 'https://www.google.com/search?q='),
+  justWatch: titleSearch(title + ' where to watch streaming', 'https://www.google.com/search?q='),
+  googleTv: titleSearch(title + ' Google TV streaming', 'https://www.google.com/search?q='),
+  appleTv: titleSearch(title + ' Apple TV streaming', 'https://www.google.com/search?q=')
 });
 
 function getAudioContext() {
@@ -76,7 +76,7 @@ function showResult(movie) {
   const links = movieLinks(movie.title);
   document.querySelector('#resultTitle').textContent = movie.title;
   document.querySelector('#resultYear').textContent = String(movie.year);
-  document.querySelector('#imdbRating').textContent = 'IMDb lookup';
+  document.querySelector('#imdbRating').textContent = 'Google search';
   document.querySelector('#imdbLink').href = links.imdb;
   document.querySelector('#justWatchLink').href = links.justWatch;
   document.querySelector('#googleTvLink').href = links.googleTv;
