@@ -49,13 +49,9 @@ function tickSequence(duration, rows) {
 function makeConfetti(){const field=document.querySelector('#confettiField');field.replaceChildren(...Array.from({length:115},(_,index)=>{const piece=document.createElement('i');piece.className='confetti';piece.style.setProperty('--x',`${Math.random()*100}vw`);piece.style.setProperty('--drift',`${(Math.random()-.5)*24}vw`);piece.style.setProperty('--r',`${Math.random()*360}deg`);piece.style.setProperty('--duration',`${1.8+Math.random()*1.8}s`);piece.style.setProperty('--c',['#e85e73','#f0ca67','#79b5eb','#74c29b','#b883d0'][index%5]);return piece;}));setTimeout(()=>field.replaceChildren(),4000);}
 function loadMovieMetadata(movie) {
   const query = encodeURIComponent(movie.title + ' ' + movie.year);
-  const rating = document.querySelector('#imdbRating');
-  const availability = document.querySelector('#watchAvailability');
   const imdbLink = document.querySelector('#imdbLink');
   const watchLink = document.querySelector('#watchLink');
-  rating.textContent = 'IMDb';
   imdbLink.href = 'https://www.imdb.com/find/?q=' + query + '&s=tt';
-  availability.textContent = 'U.S. streaming';
   watchLink.href = 'https://www.justwatch.com/us/search?q=' + encodeURIComponent(movie.title);
   imdbLink.hidden = false;
   watchLink.hidden = false;
