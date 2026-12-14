@@ -12,10 +12,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=wheel-discovery-v1" />
+    <link rel="stylesheet" href="style.css?v=accessibility-v1" />
     <link rel="stylesheet" href="holiday-hat.css?v=holiday-v6" />
   </head>
-  <body>
+  <body><a class="skip-link" href="#mainContent">Skip to main content</a>
     <main class="shell">
       <header class="topbar">
         <a class="wordmark" href="#" aria-label="Blrrdle home">Blrrdle</a>
@@ -47,7 +47,7 @@
         </div>
       </header>
 
-      <section class="game" aria-labelledby="gameTitle">
+      <section class="game" id="mainContent" tabindex="-1" aria-labelledby="gameTitle">
         <div class="game-heading">
           <p class="eyebrow">Daily picture puzzle <span aria-hidden="true">·</span> <span id="puzzleNumber">Today</span></p>
           <h1 id="gameTitle">Name that movie.</h1>
@@ -97,21 +97,21 @@
     <div class="glitch-flash" id="glitchFlash" aria-hidden="true"></div>
     <div class="rainbow-flash" id="rainbowFlash" aria-hidden="true"></div>
 
-    <dialog id="helpDialog">
+    <dialog id="helpDialog" aria-labelledby="helpDialogTitle">
       <button class="dialog-close" id="closeHelp" aria-label="Close">×</button>
       <p class="eyebrow">How it works</p>
-      <h2>One movie.<br>Three frames.</h2>
+      <h2 id="helpDialogTitle">One movie.<br>Three frames.</h2>
       <p>Guess the title from the still. Each incorrect answer makes the image a little less blurry. You can use one hint per puzzle.</p>
       <button class="dialog-cta" id="startButton">Let’s play</button>
     </dialog>
-    <dialog class="archive-dialog" id="archiveDialog">
+    <dialog class="archive-dialog" id="archiveDialog" aria-labelledby="archiveDialogTitle">
       <button class="dialog-close" id="closeArchive" aria-label="Close">×</button>
       <p class="eyebrow">Blrrdle archive</p>
-      <h2>Past puzzles</h2>
+      <h2 id="archiveDialogTitle">Past puzzles</h2>
       <p class="archive-intro">A record of every earlier daily frame.</p>
       <ol class="archive-list" id="archiveList"></ol>
     </dialog>
-    <dialog class="result-dialog" id="resultDialog">
+    <dialog class="result-dialog" id="resultDialog" aria-labelledby="resultTitle">
       <div class="success-splash" aria-hidden="true">✦</div>
       <p class="eyebrow" id="resultEyebrow">Picture perfect</p>
       <h2 id="resultTitle">You got it.</h2>

@@ -86,7 +86,20 @@ function loadMovieMetadata(movie) {
   imdbLink.hidden = false;
   watchLink.hidden = false;
 }
-function showResult(movie){document.querySelector('#resultTitle').textContent=movie.title;document.querySelector('#resultYear').textContent=String(movie.year);const flash=document.querySelector('#colorFlash');flash.classList.remove('active');void flash.offsetWidth;flash.classList.add('active');makeConfetti();fanfare();result.showModal();loadMovieMetadata(movie);}
+function showResult(movie) {
+  document.querySelector('#resultTitle').textContent = movie.title;
+  document.querySelector('#resultYear').textContent = String(movie.year);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const flash = document.querySelector('#colorFlash');
+    flash.classList.remove('active');
+    void flash.offsetWidth;
+    flash.classList.add('active');
+    makeConfetti();
+  }
+  fanfare();
+  result.showModal();
+  loadMovieMetadata(movie);
+}
 function spin() {
   if (spinning) return;
   spinning = true;
@@ -102,6 +115,15 @@ function spin() {
   // The second row starts inside the selection frame.
   const travelRows = targetIndex - 1;
   const duration = 10000;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    reel.style.transition = 'none';
+    reel.style.transform = `translateY(-${travelRows * itemHeight}px)`;
+    spinning = false;
+    spinButton.disabled = false;
+    spinNote.textContent = 'Fate has spoken.';
+    showResult(targetMovie);
+    return;
+  }
   reel.style.transition = 'none';
   reel.style.transform = 'translateY(0)';
   void reel.offsetWidth;

@@ -215,3 +215,38 @@ body::before {
 }
 
 :root { --wheel-safe-top:env(safe-area-inset-top,0px); }
+
+/* Accessibility: readable feedback, keyboard navigation, and motion preferences. */
+.image-credit,.inspiration-credit,.legal-link { opacity:1; }
+.image-credit:hover,.inspiration-credit:hover,.legal-link:hover { color:var(--ink); text-decoration:underline; }
+.feedback.success { color:#9ac88a; }
+.feedback.failure { color:#f49b8a; }
+.feedback { min-height:22px; height:auto; }
+.footer-right { flex-wrap:wrap; }
+.shell :is(a,button,input):focus-visible,
+dialog :is(a,button,input):focus-visible {
+  outline:2px solid #f1ede4;
+  outline-offset:3px;
+}
+.skip-link {
+  position:fixed;
+  top:8px;
+  left:8px;
+  z-index:100;
+  padding:12px 16px;
+  border:2px solid #f1ede4;
+  color:#f1ede4;
+  background:#0d1118;
+  font:500 14px/1.4 "DM Mono",monospace;
+  transform:translateY(calc(-100% - 16px));
+}
+.skip-link:focus { transform:translateY(0); }
+#mainContent:focus { outline:none; }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  .glitch-flash,.rainbow-flash,.color-flash,.confetti-field { display:none!important; }
+}
